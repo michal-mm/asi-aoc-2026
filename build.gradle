@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'aoc'
+version = '1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'tools.jackson.core:jackson-databind:3.2.0'
+}
+
+// Default application entry point (required by the 'application' plugin)
+application {
+    mainClass = 'aoc.GetToken'
+}
+
+// Task to run aoc.GetToken: ./gradlew GetToken --args="<email>"
+tasks.register('GetToken', JavaExec) {
+    group = 'application'
+    description = 'Run aoc.GetToken <email>'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'aoc.GetToken'
+}
+
+// Task to run aoc.GetAircraft: ./gradlew GetAircraft --args="<token>"
+tasks.register('GetAircraft', JavaExec) {
+    group = 'application'
+    description = 'Run aoc.GetAircraft <token>'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'aoc.GetAircraft'
+}

@@ -5,6 +5,10 @@ out/*
 
 *.iml
 
+# Gradle
+.gradle/
+build/
+
 # Log file
 *.log
 
